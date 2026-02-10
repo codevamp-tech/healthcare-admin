@@ -1,28 +1,10 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
-import { Poppins, Libre_Baskerville, IBM_Plex_Mono } from "next/font/google"
+import { Inter } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
-import { AIChatbot } from "@/components/ai-chatbot"
 import "./globals.css"
-import { LayoutWrapper } from "@/components/layout-wrapper"
 
-const fontSans = Poppins({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-sans",
-})
-
-const fontSerif = Libre_Baskerville({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-serif",
-})
-
-const fontMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-mono",
-})
+const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
   title: "Healthcare Admin Dashboard",
@@ -60,9 +42,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="bg-background">
-      <body className={`${fontSans.variable} ${fontSerif.variable} ${fontMono.variable} font-sans antialiased`}>
-        <LayoutWrapper>{children}</LayoutWrapper>
-        <AIChatbot />
+      <body className={`${inter.className} font-sans antialiased`}>
+        {children}
         <Analytics />
       </body>
     </html>
